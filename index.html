@@ -79,10 +79,11 @@ body {
 .open svg { width:14px; height:14px; stroke:#0B6B74; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
 
 /* ---------- detail view ---------- */
-.detail { display:none; }
+.detail { display:none; max-width:1120px; margin:0 auto; padding:0 18px 96px; }
 .detail.active { display:block; }
-body.view-detail .home, body.view-detail .system, body.view-detail .nav, body.view-detail .hero { display:none; }
-.dbar { position:sticky; top:0; z-index:16; margin:0 -18px 16px; padding:10px 18px;
+body.view-detail .home, body.view-detail .system, body.view-detail .nav, body.view-detail .hero,
+body.view-detail .app-ui, body.view-detail .thinbar { display:none; }
+.dbar { position:sticky; top:0; z-index:16; margin:0 -18px 16px; padding:10px 18px; border-top:0;
   background:rgba(250,253,253,.95); backdrop-filter:blur(8px); border-bottom:1px solid #DCE8E9; }
 .back { display:inline-flex; align-items:center; gap:8px; text-decoration:none; font-size:14px; font-weight:700;
   color:#004E59; background:#fff; border:1px solid #CFE2E4; border-radius:999px; padding:7px 15px; }
@@ -762,4 +763,4 @@ body.view-detail .home, body.view-detail .system, body.view-detail .nav, body.vi
 </script>
 
 </body>
-</html>
+  </html>
