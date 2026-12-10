@@ -43,16 +43,8 @@ body {
 .chips span { font-size:12.5px; font-weight:700; color:#0B6B74; background:rgba(255,255,255,.85);
   border:1px solid #CFE2E4; border-radius:999px; padding:5px 11px; }
 
-/* ---------- stats ---------- */
-.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:0 0 18px; }
-.stat { background:#fff; border:1px solid #DCE8E9; border-radius:16px; padding:16px 16px 14px;
-  box-shadow:0 6px 18px rgba(0,78,89,.06); position:relative; overflow:hidden; }
-.stat:before { content:""; position:absolute; inset-inline-start:0; top:0; bottom:0; width:4px; background:#0B6B74; opacity:.85; }
-.sv { font-size:clamp(30px,5.2vw,40px); font-weight:700; color:#004E59; line-height:1.1; font-variant-numeric:tabular-nums; }
-.sl { font-size:12.5px; color:#5B7478; font-weight:700; margin-top:4px; }
-
 /* ---------- sticky nav ---------- */
-.nav { position:sticky; top:0; z-index:15; margin:0 -18px 18px; padding:9px 18px;
+.nav { position:sticky; top:0; z-index:15; margin:0 -18px 16px; padding:9px 18px;
   background:rgba(250,253,253,.93); backdrop-filter:blur(8px);
   border-top:1px solid #E4EEEE; border-bottom:1px solid #DCE8E9; }
 .navin { max-width:1120px; margin:0 auto; display:flex; gap:7px; overflow-x:auto; scrollbar-width:none; }
@@ -61,28 +53,54 @@ body {
   border:1px solid #D8E6E7; background:#fff; border-radius:999px; padding:5px 12px; white-space:nowrap; }
 .navin a:hover, .navin a:focus-visible { color:#004E59; border-color:#8FBFC4; background:#F2F9F9; }
 
+/* ---------- system block ---------- */
+.system { background:#004E59; color:#EAF4F4; border-radius:20px; padding:22px 24px 18px; margin:0 0 20px;
+  box-shadow:0 10px 26px rgba(0,78,89,.16); }
+.system h2 { margin:0 0 4px; font-size:clamp(18px,3vw,22px); color:#fff; font-weight:700; }
+.system .sys-lead { margin:0 0 14px; font-size:13.5px; color:#BFDCDD; }
+.system ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:10px 22px; }
+.system li { position:relative; padding-right:18px; font-size:14px; line-height:1.75; color:#E6F1F1; }
+.system li:before { content:""; position:absolute; right:0; top:9px; width:8px; height:8px; border-radius:2px; background:#B08A46; }
+
 /* ---------- cards ---------- */
 .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:16px; align-items:start; }
-.card { background:#fff; border:1px solid #DCE8E9; border-radius:18px; padding:16px 16px 10px;
-  box-shadow:0 6px 20px rgba(0,78,89,.055); scroll-margin-top:64px; }
-.chead { display:flex; align-items:center; gap:10px; padding-bottom:10px; margin-bottom:6px; border-bottom:1px solid #EDF3F3; }
+.card { display:block; background:#fff; border:1px solid #DCE8E9; border-radius:18px; padding:16px 16px 12px;
+  box-shadow:0 6px 20px rgba(0,78,89,.055); text-decoration:none; color:inherit;
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.card:hover, .card:focus-visible { transform:translateY(-2px); box-shadow:0 12px 28px rgba(0,78,89,.13); border-color:#B9D4D6; }
+.chead { display:flex; align-items:center; gap:10px; padding-bottom:10px; margin-bottom:8px; border-bottom:1px solid #EDF3F3; }
 .ic { width:34px; height:34px; flex:0 0 34px; border-radius:10px; background:#004E59; display:grid; place-items:center; }
 .ic svg { width:20px; height:20px; stroke:#fff; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
 .chead h2 { margin:0; font-size:16.5px; font-weight:700; color:#004E59; line-height:1.35; }
-.num { margin-right:auto; font-size:12px; font-weight:700; color:#AFC3C6; }
+.more { margin-right:auto; font-size:12px; font-weight:700; color:#0B6B74; white-space:nowrap; }
+.preview p { margin:0 0 6px; font-size:14px; line-height:1.7; color:#33565B; }
+.preview p:before { content:"— "; color:#B08A46; }
+.open { display:inline-flex; align-items:center; gap:6px; margin-top:6px; font-size:12.5px; font-weight:700; color:#0B6B74; }
+.open svg { width:14px; height:14px; stroke:#0B6B74; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
 
-.item { padding:8px 0; border-bottom:1px dashed #ECF3F3; }
-.item:last-child { border-bottom:0; }
-.ln { display:flex; align-items:flex-start; gap:8px; }
-.ln + .ln { margin-top:3px; }
-.tag { flex:0 0 auto; font-size:11px; font-weight:700; border-radius:6px; padding:1px 7px; margin-top:3px; line-height:1.6; }
-.tg-was { color:#8A4A44; background:#FBF0EF; border:1px solid #F0DAD7; }
-.tg-now { color:#0A6B5E; background:#EAF6F3; border:1px solid #CFE9E2; }
-.t1 { color:#6C7F82; font-size:14px; line-height:1.65; }
-.t2 { color:#16292C; font-weight:700; font-size:14px; line-height:1.65; }
+/* ---------- detail view ---------- */
+.detail { display:none; }
+.detail.active { display:block; }
+body.view-detail .home, body.view-detail .system, body.view-detail .nav, body.view-detail .hero { display:none; }
+.dbar { position:sticky; top:0; z-index:16; margin:0 -18px 16px; padding:10px 18px;
+  background:rgba(250,253,253,.95); backdrop-filter:blur(8px); border-bottom:1px solid #DCE8E9; }
+.back { display:inline-flex; align-items:center; gap:8px; text-decoration:none; font-size:14px; font-weight:700;
+  color:#004E59; background:#fff; border:1px solid #CFE2E4; border-radius:999px; padding:7px 15px; }
+.back:hover { background:#F2F9F9; border-color:#8FBFC4; }
+.back svg { width:16px; height:16px; stroke:#004E59; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.dcard { background:#fff; border:1px solid #DCE8E9; border-radius:20px; padding:20px 22px 14px; box-shadow:0 8px 26px rgba(0,78,89,.07); }
+.dhead { display:flex; align-items:center; gap:12px; padding-bottom:12px; margin-bottom:10px; border-bottom:1px solid #EDF3F3; }
+.dhead .ic { width:42px; height:42px; flex:0 0 42px; border-radius:12px; }
+.dhead .ic svg { width:24px; height:24px; }
+.dhead h2 { margin:0; font-size:clamp(19px,3.4vw,24px); color:#004E59; font-weight:700; }
+.ditems { list-style:none; margin:0; padding:0; }
+.ditems li { position:relative; padding:9px 22px 9px 0; font-size:15px; line-height:1.85; color:#22383B;
+  border-bottom:1px dashed #ECF3F3; }
+.ditems li:last-child { border-bottom:0; }
+.ditems li:before { content:""; position:absolute; right:4px; top:18px; width:8px; height:8px; border-radius:2px; background:#B08A46; }
+.dnav { display:flex; justify-content:space-between; gap:10px; margin:16px 0 0; }
 
 /* ---------- apps ---------- */
-.wide { grid-column:1/-1; margin-top:16px; }
 .apps { display:grid; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); gap:10px; margin:10px 0 16px; }
 .app { display:flex; align-items:center; gap:10px; background:#FBFDFD; border:1px solid #D6E4E6;
   border-radius:14px; padding:11px 12px; }
@@ -91,6 +109,10 @@ body {
 .anm { font-size:14px; font-weight:700; color:#004E59; }
 .arl { font-size:12.5px; color:#566D70; margin-top:1px; }
 .sub { font-size:12.5px; font-weight:700; color:#5B7478; margin:6px 0 2px; }
+.admin-list { list-style:none; margin:0; padding:0; }
+.admin-list li { position:relative; padding:7px 20px 7px 0; font-size:14px; line-height:1.8; color:#22383B; border-bottom:1px dashed #ECF3F3; }
+.admin-list li:last-child { border-bottom:0; }
+.admin-list li:before { content:""; position:absolute; right:3px; top:16px; width:7px; height:7px; border-radius:2px; background:#B08A46; }
 
 /* ---------- footer ---------- */
 .foot { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap;
@@ -116,9 +138,15 @@ body {
 @media (max-width:560px) {
   .hero-in { padding:20px 18px 24px; gap:14px; }
   .grid { grid-template-columns:1fr; gap:12px; }
-  .stats { grid-template-columns:repeat(2,1fr); }
+  .system { padding:18px 16px 14px; border-radius:16px; }
+  .system ul { grid-template-columns:1fr; gap:8px; }
+  .dcard { padding:16px 16px 10px; border-radius:16px; }
   .printbtn { inset-inline-start:50%; transform:translateX(50%); bottom:14px; }
 }
+
+
+.preview p:nth-child(n+3) { display:none; }
+
 
 /* ---------------- print ---------------- */
 @page { size:A4; margin:9mm 9mm 10mm; }
@@ -126,7 +154,9 @@ body {
   html { scroll-behavior:auto; }
   body { background:#fff; }
   .wrap { max-width:none; padding:0; }
-  .printbtn, .nav { display:none !important; }
+  .printbtn, .nav, .dbar, .open, .more { display:none !important; }
+  .detail { display:none !important; }
+  body.view-detail .home, body.view-detail .system { display:block !important; }
   .rv, .js .rv { opacity:1 !important; transform:none !important; transition:none !important; }
   .hero { margin:0 0 3mm; border:0; background:#fff; }
   .hero .bar { height:2.4mm; }
@@ -138,27 +168,24 @@ body {
   .titles .lead { font-size:9pt; margin-top:1.5mm; }
   .chips { margin-top:2mm; gap:1.2mm; }
   .chips span { font-size:6.8pt; padding:.6mm 1.6mm; }
-  .stats { gap:2mm; margin-bottom:3mm; }
-  .stat { padding:2mm 2.4mm; border-radius:2mm; }
-  .stat:before { width:1mm; }
-  .sv { font-size:13pt; }
-  .sl { font-size:6.8pt; }
+  .system { background:#fff !important; color:#16292C !important; box-shadow:none; border:.3mm solid #004E59;
+    border-radius:2mm; padding:2.4mm 3mm 1.6mm; margin:0 0 2.6mm; }
+  .system h2 { color:#004E59 !important; font-size:10pt; margin-bottom:.6mm; }
+  .system .sys-lead { color:#41626A !important; font-size:7.2pt; margin-bottom:1.4mm; }
+  .system ul { display:block; column-count:2; column-gap:4mm; }
+  .system li { font-size:7.4pt; line-height:1.45; color:#22383B !important; padding-right:3mm; break-inside:avoid; }
+  .system li:before { width:1.4mm; height:1.4mm; top:1.6mm; background:#B08A46; }
   .grid { display:block; column-count:2; column-gap:4mm; }
-  .card { width:100%; margin-bottom:2.6mm; box-shadow:none; border:.3mm solid #DCE8E9; border-radius:2mm; padding:2.4mm 2.8mm 1.2mm; break-inside:avoid; }
-  .card.wide { column-span:all; margin-top:0; }
+  .card { width:100%; margin-bottom:2.6mm; box-shadow:none; border:.3mm solid #DCE8E9; border-radius:2mm;
+    padding:2.4mm 2.8mm 1.2mm; break-inside:avoid; transform:none !important; }
+  .card.wide { column-span:all; }
   .chead { gap:2.2mm; padding-bottom:1.4mm; margin-bottom:1mm; break-after:avoid; }
   .ic { width:6.6mm; height:6.6mm; flex:0 0 6.6mm; border-radius:1.6mm; }
   .ic svg { width:4mm; height:4mm; }
   .chead h2 { font-size:9.6pt; }
-  .num { font-size:7pt; }
-  .item { padding:.7mm 0; display:inline; }
-  .item:last-child { border-bottom:0; }
-  .ln { display:inline; }
-  .ln + .ln { margin-top:0; }
-  .tag { font-size:6.2pt; padding:0 1mm; margin-top:0; display:inline-block; }
-  .t1 { font-size:7.4pt; line-height:1.4; }
-  .t2 { font-size:7.4pt; line-height:1.4; }
-  .ln + .ln:before { content:" "; }
+  .preview p, .preview p:nth-child(n+3) { display:block !important; font-size:7.4pt; line-height:1.45;
+    margin:0 0 .9mm; padding-right:2.6mm; text-indent:-2.6mm; color:#22383B; }
+  .preview p:before { content:"— "; color:#B08A46; }
   .apps { grid-template-columns:repeat(4,1fr); gap:1.6mm; margin:1.6mm 0 2mm; }
   .app { padding:1.2mm 1.6mm; border-radius:1.6mm; gap:1.4mm; }
   .aic { width:5mm; height:5mm; flex:0 0 5mm; border-radius:1.2mm; }
@@ -166,6 +193,8 @@ body {
   .anm { font-size:7.6pt; }
   .arl { font-size:6.6pt; }
   .sub { font-size:7pt; margin:1.2mm 0 .8mm; }
+  .admin-list li { font-size:7.4pt; line-height:1.45; padding:0 2.6mm .9mm 0; text-indent:-2.6mm; }
+  .admin-list li:before { width:1.2mm; height:1.2mm; top:1.5mm; }
   .foot { margin-top:2mm; padding-top:1.6mm; }
   .foot .who { font-size:10.5pt; }
   .foot .lbl, .foot .note { font-size:7pt; }
@@ -174,7 +203,7 @@ body {
 
 </style>
 </head>
-<body>
+<body class="view-home">
 
 <header class="hero">
   <div class="bar"></div>
@@ -188,22 +217,13 @@ body {
       <p class="lead">ما كان، وما اتصح — مكان مكان، وبند بند</p>
       <div class="chips">
         <span>ديسمبر 2026</span>
-        <span>12 مكانًا داخل الوحدة</span>
-        <span>62 بندًا موثّقًا</span>
-        <span>8 تطبيقات</span>
+        <span>اضغط على أي مكان تشوف تفاصيله</span>
       </div>
     </div>
   </div>
 </header>
 
 <div class="wrap">
-
-  <div class="stats">
-    <div class="stat rv"><div class="sv"><span data-count="12">12</span></div><div class="sl">مكانًا تمت مراجعته</div></div>
-    <div class="stat rv"><div class="sv"><span data-count="62">62</span></div><div class="sl">بندًا موثّقًا: قبل ← بعد</div></div>
-    <div class="stat rv"><div class="sv"><span data-count="8">8</span></div><div class="sl">تطبيقًا تعمل عليه الوحدة</div></div>
-    <div class="stat rv"><div class="sv"><span data-count="7">7</span></div><div class="sl">بنود تنظيم إداري</div></div>
-  </div>
 
   <nav class="nav" aria-label="تنقل سريع">
     <div class="navin">
@@ -223,199 +243,405 @@ body {
     </div>
   </nav>
 
-  <main class="grid">
-    <section class="card rv" id="s1">
-      <header class="chead">
-        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="8.5" height="5" rx="1"/><path d="M11.5 7h4.5v4.5h-3.5"/><rect x="12.5" y="11.5" width="3.5" height="8" rx="1"/></svg></span>
-        <h2>غرفة التحضير</h2>
-        <span class="num">01</span>
-      </header>
-      <div class="items">
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">كانت آثار على حوائط الغرفة</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">دهان الغرفة بالكامل وإزالة الآثار</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">كان حامل المطهر مركّبًا فوق رأس المريض</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">رفعه إلى مكان مناسب</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">كان باب الحمام غير معروف</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">تعريفه بلافتة واضحة</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">لم تكن دواليب المرضى معرَّفة</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">تعريف جميعها</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">كانت الغرفة مزدحمة بالتربيزات</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">إعادة تنظيمها وإخلاؤها من الزائد</span></div></div>
-      </div>
-    </section>
-    <section class="card rv" id="s2">
-      <header class="chead">
-        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="4.2" rx="1"/><rect x="3" y="9.9" width="18" height="4.2" rx="1"/><rect x="3" y="15.8" width="18" height="4.2" rx="1"/></svg></span>
-        <h2>مخزن المستهلكات</h2>
-        <span class="num">02</span>
-      </header>
-      <div class="items">
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">كانت هناك دواليب غير مستخدمة داخل المخزن</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">رفعها من المكان</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">كان المخزن غير منظّم وأدراجه غير معروفة</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">إعادة تنظيم المخزن وتعريف كل درج بما يحتويه</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">لم تكن محتويات الدواليب مكتوبة عليها</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">كتابة محتويات كل دولاب على بابه</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">لم يكن دولاب المواد الكيميائية معروفًا</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">تعريفه (Chemical)</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">كان ترمومتر الحرارة غير مُصلَح وغير معرَّف</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">إصلاحه وعمل label تعريف له</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">كانت بعض المستهلكات منتهية الصلاحية</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">إزالتها من المخزن</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">كانت أصناف ناقصة في قسم القسطرة والفريق يتحرك لتوفيرها ويتأخر</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">إعادة توفير الأصناف الناقصة وتنظيم الأصناف التي بها مشاكل</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">لم تكن هناك تعليمات للمخزن</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">وضع تعليمات المخزن</span></div></div>
-      </div>
-    </section>
-    <section class="card rv" id="s3">
-      <header class="chead">
-        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5V10"/><path d="M3 10.5h18v6H3z"/><path d="M6 16.5v3M18 16.5v3"/></svg></span>
-        <h2>مخزن المفروشات</h2>
-        <span class="num">03</span>
-      </header>
-      <div class="items">
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">كان به دولاب ستاند حديد لا داعي له</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">إزالته من المكان</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">كانت الدواليب غير منظّمة وغير معرَّفة</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">إعادة تنظيم الدواليب بالكامل وعمل تعريف على كل دولاب من الخارج</span></div></div>
-      </div>
-    </section>
-    <section class="card rv" id="s4">
-      <header class="chead">
-        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.6"/><circle cx="15.6" cy="12" r="1"/><path d="M8.5 21v-1.5"/></svg></span>
-        <h2>غرفة Intervention</h2>
-        <span class="num">04</span>
-      </header>
-      <div class="items">
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">لم يكن على باب الغرفة تعريف</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">label تعريف على الباب</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">كان بها دولاب مستهلكات لا داعي له</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">إلغاؤه</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">لم تكن أدراج الدواليب وأدراج دولاب ERCP معرَّفة</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">تعريف جميع الأدراج</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">كانت الغرفة غير منظّمة</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">إعادة تنظيم الغرفة بالكامل</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">لم تكن هناك آلية لمراجعة استلام بوكس الأدوية وتعويض المستهلكات</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">عمل سيكل جديدة للمراجعة والتعويض</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">كان جهاز المناظير الخاص بوحدة التصوير يحتاج كابل</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">صرف الكابل للجهاز</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">كانت هناك مستهلكات منتهية الصلاحية في الكراش كار</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">إزالة المنتهي، وإعادة تعقيم ما كان يحتاج تعقيمًا</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">كان الكراش كار غير منظّم</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">إعادة تنظيمه</span></div></div>
-      </div>
-    </section>
-    <section class="card rv" id="s5">
-      <header class="chead">
-        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h2.2l2.4 9.6h9.1L19 7.8H6"/><circle cx="9.2" cy="18.6" r="1.5"/><circle cx="16.4" cy="18.6" r="1.5"/></svg></span>
-        <h2>غرفة مناظير 1</h2>
-        <span class="num">05</span>
-      </header>
-      <div class="items">
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">كانت العربات بها مستهلكات منتهية الصلاحية</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">إزالة المنتهي وتنظيم جميع عربات المستهلكات</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">كانت كارورة المياه داخل الغرفة</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">نقلها إلى غرفة أخرى</span></div></div>
-      </div>
-    </section>
-    <section class="card rv" id="s6">
-      <header class="chead">
-        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3 3.6 5.4 6.6 5.4 9.4a5.4 5.4 0 0 1-10.8 0c0-2.8 2.4-5.8 5.4-9.4z"/></svg></span>
-        <h2>غرفة مناظير 2</h2>
-        <span class="num">06</span>
-      </header>
-      <div class="items">
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">لم تكن هناك كارورة مياه</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">توفير كارورة وعمل قاعدة حديد لها</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">كانت دواليب نقل المناظير غير منظّمة وغير معرَّفة</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">تنظيمها وعمل بوسترات تعريف عليها</span></div></div>
-      </div>
-    </section>
-    <section class="card rv" id="s7">
-      <header class="chead">
-        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M12 8.6c1.5 1.8 2.7 3.3 2.7 4.7a2.7 2.7 0 0 1-5.4 0c0-1.4 1.2-2.9 2.7-4.7z"/></svg></span>
-        <h2>غرفة التطهير</h2>
-        <span class="num">07</span>
-      </header>
-      <div class="items">
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">كانت الغرفة غير منظّمة</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">إعادة تنظيمها بالكامل</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">لم تكن الغسالات ودولاب حفظ المناظير عليها بوسترات</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">عمل البوسترات عليها</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">كانت عربات المستهلكات غير منظّمة</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">إعادة تنظيمها</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">كانت البوسترات غير منظّمة وغير مطبوعة</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">تنظيمها وطباعتها بالكامل: فوق الخوص وطريقة تطهير المنظار</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">لم تكن بوسترات البساكت موجودة</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">عملها</span></div></div>
-      </div>
-    </section>
-    <section class="card rv" id="s8">
-      <header class="chead">
-        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18.5v-9"/><path d="M3 12.4h13a4 4 0 0 1 4 4v2.1"/><path d="M3 18.5h18"/><circle cx="7.6" cy="9.6" r="1.5"/></svg></span>
-        <h2>غرفة الإفاقة</h2>
-        <span class="num">08</span>
-      </header>
-      <div class="items">
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">كانت الغرفة غير منظّمة والستائر بدون بوسترات</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">تنظيم الغرفة بالكامل وعمل بوسترات الستائر</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">كانت أدراج المستهلكات والإداريات مختلطة</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">تنظيمها، كل قسم منفصل</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">لم تكن هناك أرقام تعريف على الأسرّة</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">وضع رقم تعريف فوق كل سرير</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">كان حامل المطهر وحنفية الحوض وريموت التكييف بحاجة لإصلاح</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">إصلاحها</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">كان هناك دولاب محتوياته غير منظّمة من سنوات</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">تنظيمه وعمل label له</span></div></div>
-      </div>
-    </section>
-    <section class="card rv" id="s9">
-      <header class="chead">
-        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 10h6M9 13.6h6M9 17.2h3.5"/></svg></span>
-        <h2>طرقة المناظير</h2>
-        <span class="num">09</span>
-      </header>
-      <div class="items">
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">لم تكن هناك عربة لمستهلكات PPF</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">توفيرها وعمل بوسترات لها</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">كان الـ education board قديمًا</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">عمل education board جديد</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">كانت بوردة التوزيع وأسماء الأطباء قديمة</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">عمل بوردة جديدة</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">لم تكن أرقام التليفون الداخلي وتعليمات الوحدة معلنة</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">وضعها في الطرقة</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">كان دولاب الإداريات غير منظّم والدفاتر بتعطّل العمل</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">تنظيمه وإعادة صرف الدفاتر</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">لم تكن هناك فايلات</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">توفيرها</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">كانت دفاتر الوحدة غير منظّمة</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">إعادة تنظيم جميع الدفاتر</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">كانت دواليب الطرقة غير منظّمة وغير معرَّفة</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">إعادة تنظيمها وعمل label لها بالكامل</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">لم يكن هناك حامل بيسترلينات على حوض الطرقة</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">تركيبه</span></div></div>
-      </div>
-    </section>
-    <section class="card rv" id="s10">
-      <header class="chead">
-        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg></span>
-        <h2>غرفة كانت مخزن — مكتب التمريض</h2>
-        <span class="num">10</span>
-      </header>
-      <div class="items">
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">كانت الغرفة مخزنًا به أوراق قديمة من 2024</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">تفريغها بالكامل وإزالة الأوراق</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">لم يكن هناك مكتب تمريض</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">تحويلها إلى مكتب تمريض بدولاب ومكتب وكمبيوتر وتكييف</span></div></div>
-      </div>
-    </section>
-    <section class="card rv" id="s11">
-      <header class="chead">
-        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M9.5 7V4.8h5V7"/><path d="M6.5 7l1 13h9l1-13"/><path d="M10 10.5v6M14 10.5v6"/></svg></span>
-        <h2>غرفة المخلفات</h2>
-        <span class="num">11</span>
-      </header>
-      <div class="items">
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">كانت الغرفة غير منظّمة</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">تنظيمها بالكامل</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">كانت تحتاج تنظيفًا</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">إعادة تنظيفها تمامًا</span></div></div>
-      </div>
-    </section>
-    <section class="card rv" id="s12">
-      <header class="chead">
-        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M9 11.4l2.2 2.2 4.3-4.3"/></svg></span>
-        <h2>السلامة والتوثيق</h2>
-        <span class="num">12</span>
-      </header>
-      <div class="items">
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">كان eye wash بعيدًا عن مخزن الـ chemical</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">نقله إلى جانبه</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">كان مكان spill kit غير منظّم وغير معرَّف</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">إعادة تنظيمه وتعريفه من جديد</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">كانت هناك دفاتر قديمة</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">التخلص من جميعها</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">لم يكن هناك دفتر تسليم معامل ودفتر تسليم إداريات المريض</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">عملهما</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">لم تكن check lists الوحدة معدَّلة من سنوات</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">إعادة كتابتها وتعديلها بالكامل، وطباعتها من جديد، والبدء بها من 1/2027</span></div></div>
-      </div>
-    </section>
+  <section class="system rv">
+    <h2>نظام العمل في الوحدة</h2>
+    <p class="sys-lead">الوحدة كانت ماشية من غير نظام نهائي للترتيب والمتابعة، ودلوقتي بقى ليها نظام مكتوب.</p>
+    <ul>
+      <li>كان الشغل ماشي من غير نظام نهائي يحدد الترتيب والمتابعة، ودلوقتي بقى فيه نظام مكتوب وواضح.</li>
+      <li>كانت المتابعة اليومية بالكلام، وبقت فيه قوائم مراجعة مكتوبة ومعدَّلة تغطي أعمال الوحدة، والبدء بها من 1/2027.</li>
+      <li>كان التسجيل والأرقام على ورق، وبقى فيه تقرير يومي وإحصائيات شهرية على إكسل، وشيت حجز للمناظير، ومستهلكات ERCP بتواريخ الصلاحية، ورودستر للورديات.</li>
+      <li>كانت ملفات الوحدة متفرقة، وبقت مجمّعة في فولدرات على كمبيوتر الوحدة وفي department share مشترك.</li>
+      <li>كانت مراجعة استلام الأدوية وتعويض المستهلكات بلا آلية ثابتة، وبقى فيه سيكل مراجعة وتعويض متكررة.</li>
+      <li>كانت الأعمال متفرقة على أدوات مختلفة، وبقى فيه تطبيق «إدارة الوحدة» بيجمع متابعة أعمال الوحدة في مكان واحد.</li>
+    </ul>
+  </section>
+
+  <main class="grid home">
+      <a class="card rv" href="#s1" aria-label="غرفة التحضير — التفاصيل">
+        <header class="chead">
+          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="8.5" height="5" rx="1"/><path d="M11.5 7h4.5v4.5h-3.5"/><rect x="12.5" y="11.5" width="3.5" height="8" rx="1"/></svg></span>
+          <h2>غرفة التحضير</h2>
+        </header>
+        <div class="preview">
+          <p>كانت في آثار على حوائط الغرفة، فتم دهانها بالكامل وإزالة الآثار.</p>
+          <p>كان حامل المطهر مركّبًا فوق رأس المريض، فتم رفعه إلى مكان مناسب.</p>
+          <p>كان باب الحمام بلا تعريف، فتم وضع لافتة واضحة عليه.</p>
+          <p>لم تكن دواليب المرضى معرَّفة، فتم تعريفها كلها.</p>
+          <p>كانت الغرفة مزدحمة بالتربيزات، فتم إعادة تنظيمها وإخلاؤها من الزائد.</p>
+        </div>
+        <span class="open">افتح المكان
+          <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+        </span>
+      </a>
+      <a class="card rv" href="#s2" aria-label="مخزن المستهلكات — التفاصيل">
+        <header class="chead">
+          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="4.2" rx="1"/><rect x="3" y="9.9" width="18" height="4.2" rx="1"/><rect x="3" y="15.8" width="18" height="4.2" rx="1"/></svg></span>
+          <h2>مخزن المستهلكات</h2>
+        </header>
+        <div class="preview">
+          <p>كانت هناك دواليب غير مستخدمة داخل المخزن، فتم رفعها من المكان.</p>
+          <p>كان المخزن غير منظّم وأدراجه غير معروفة، فتم إعادة تنظيمه وتعريف كل درج بما يحتويه.</p>
+          <p>لم تكن محتويات الدواليب مكتوبة، فتمت كتابة محتويات كل دولاب على بابه.</p>
+          <p>لم يكن دولاب المواد الكيميائية معروفًا، فتم تعريفه بلافتة (Chemical).</p>
+          <p>كان ترمومتر الحرارة غير مُصلَح وغير معرَّف، فتم إصلاحه وعمل label تعريف له.</p>
+          <p>كانت بعض المستهلكات منتهية الصلاحية، فتم إزالتها من المخزن.</p>
+          <p>كانت أصناف ناقصة في قسم القسطرة والفريق يتحرك لتوفيرها ويتأخر، فتم إعادة توفير الأصناف الناقصة وتنظيم الأصناف التي بها مشاكل.</p>
+          <p>لم تكن هناك تعليمات للمخزن، فتم وضع تعليمات مكتوبة داخل المخزن.</p>
+        </div>
+        <span class="open">افتح المكان
+          <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+        </span>
+      </a>
+      <a class="card rv" href="#s3" aria-label="مخزن المفروشات — التفاصيل">
+        <header class="chead">
+          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5V10"/><path d="M3 10.5h18v6H3z"/><path d="M6 16.5v3M18 16.5v3"/></svg></span>
+          <h2>مخزن المفروشات</h2>
+        </header>
+        <div class="preview">
+          <p>كان به دولاب ستاند حديد لا داعي له، فتم إزالته من المكان.</p>
+          <p>كانت الدواليب غير منظّمة وغير معرَّفة، فتم إعادة تنظيمها بالكامل وعمل تعريف على كل دولاب من الخارج.</p>
+        </div>
+        <span class="open">افتح المكان
+          <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+        </span>
+      </a>
+      <a class="card rv" href="#s4" aria-label="غرفة Intervention — التفاصيل">
+        <header class="chead">
+          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.6"/><circle cx="15.6" cy="12" r="1"/><path d="M8.5 21v-1.5"/></svg></span>
+          <h2>غرفة Intervention</h2>
+        </header>
+        <div class="preview">
+          <p>لم يكن على باب الغرفة تعريف، فتم عمل label على الباب.</p>
+          <p>كان بها دولاب مستهلكات لا داعي له، فتم إلغاؤه.</p>
+          <p>لم تكن أدراج الدواليب وأدراج دولاب ERCP معرَّفة، فتم تعريف جميع الأدراج.</p>
+          <p>كانت الغرفة غير منظّمة، فتم إعادة تنظيمها بالكامل.</p>
+          <p>لم تكن هناك آلية لمراجعة استلام بوكس الأدوية وتعويض المستهلكات، فتم عمل سيكل جديدة للمراجعة والتعويض.</p>
+          <p>كان جهاز المناظير الخاص بوحدة التصوير يحتاج كابل، فتم صرف الكابل للجهاز.</p>
+          <p>كانت هناك مستهلكات منتهية الصلاحية في الكراش كار، فتم إزالة المنتهي وإعادة تعقيم ما كان يحتاج تعقيمًا.</p>
+          <p>كان الكراش كار غير منظّم، فتم إعادة تنظيمه.</p>
+        </div>
+        <span class="open">افتح المكان
+          <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+        </span>
+      </a>
+      <a class="card rv" href="#s5" aria-label="غرفة مناظير 1 — التفاصيل">
+        <header class="chead">
+          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h2.2l2.4 9.6h9.1L19 7.8H6"/><circle cx="9.2" cy="18.6" r="1.5"/><circle cx="16.4" cy="18.6" r="1.5"/></svg></span>
+          <h2>غرفة مناظير 1</h2>
+        </header>
+        <div class="preview">
+          <p>كانت العربات بها مستهلكات منتهية الصلاحية، فتم إزالة المنتهي وتنظيم جميع عربات المستهلكات.</p>
+          <p>كانت كارورة المياه داخل الغرفة، فتم نقلها إلى غرفة أخرى.</p>
+        </div>
+        <span class="open">افتح المكان
+          <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+        </span>
+      </a>
+      <a class="card rv" href="#s6" aria-label="غرفة مناظير 2 — التفاصيل">
+        <header class="chead">
+          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3 3.6 5.4 6.6 5.4 9.4a5.4 5.4 0 0 1-10.8 0c0-2.8 2.4-5.8 5.4-9.4z"/></svg></span>
+          <h2>غرفة مناظير 2</h2>
+        </header>
+        <div class="preview">
+          <p>لم تكن هناك كارورة مياه، فتم توفير كارورة وعمل قاعدة حديد لها.</p>
+          <p>كانت دواليب نقل المناظير غير منظّمة وغير معرَّفة، فتم تنظيمها وعمل بوسترات تعريف عليها.</p>
+        </div>
+        <span class="open">افتح المكان
+          <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+        </span>
+      </a>
+      <a class="card rv" href="#s7" aria-label="غرفة التطهير — التفاصيل">
+        <header class="chead">
+          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M12 8.6c1.5 1.8 2.7 3.3 2.7 4.7a2.7 2.7 0 0 1-5.4 0c0-1.4 1.2-2.9 2.7-4.7z"/></svg></span>
+          <h2>غرفة التطهير</h2>
+        </header>
+        <div class="preview">
+          <p>كانت الغرفة غير منظّمة، فتم إعادة تنظيمها بالكامل.</p>
+          <p>لم تكن الغسالات ودولاب حفظ المناظير عليها بوسترات، فتم عمل البوسترات عليها.</p>
+          <p>كانت عربات المستهلكات غير منظّمة، فتم إعادة تنظيمها.</p>
+          <p>كانت البوسترات غير منظّمة وغير مطبوعة، فتم تنظيمها وطباعتها بالكامل: فوق الخوص وطريقة تطهير المنظار.</p>
+          <p>لم تكن بوسترات البساكت موجودة، فتم عملها.</p>
+        </div>
+        <span class="open">افتح المكان
+          <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+        </span>
+      </a>
+      <a class="card rv" href="#s8" aria-label="غرفة الإفاقة — التفاصيل">
+        <header class="chead">
+          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18.5v-9"/><path d="M3 12.4h13a4 4 0 0 1 4 4v2.1"/><path d="M3 18.5h18"/><circle cx="7.6" cy="9.6" r="1.5"/></svg></span>
+          <h2>غرفة الإفاقة</h2>
+        </header>
+        <div class="preview">
+          <p>كانت الغرفة غير منظّمة والستائر بدون بوسترات، فتم تنظيم الغرفة بالكامل وعمل بوسترات الستائر.</p>
+          <p>كانت أدراج المستهلكات والإداريات مختلطة، فتم فصلها وتنظيمها، كل قسم لوحده.</p>
+          <p>لم تكن هناك أرقام تعريف على الأسرّة، فتم وضع رقم تعريف فوق كل سرير.</p>
+          <p>كان حامل المطهر وحنفية الحوض وريموت التكييف بحاجة لإصلاح، فتم إصلاحها.</p>
+          <p>كان هناك دولاب محتوياته غير منظّمة من سنوات، فتم تنظيمه وعمل label له.</p>
+        </div>
+        <span class="open">افتح المكان
+          <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+        </span>
+      </a>
+      <a class="card rv" href="#s9" aria-label="طرقة المناظير — التفاصيل">
+        <header class="chead">
+          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 10h6M9 13.6h6M9 17.2h3.5"/></svg></span>
+          <h2>طرقة المناظير</h2>
+        </header>
+        <div class="preview">
+          <p>لم تكن هناك عربة لمستهلكات PPF، فتم توفيرها وعمل بوسترات لها.</p>
+          <p>كان الـ education board قديمًا، فتم عمل education board جديد.</p>
+          <p>كانت بوردة التوزيع وأسماء الأطباء قديمة، فتم عمل بوردة جديدة.</p>
+          <p>لم تكن أرقام التليفون الداخلي وتعليمات الوحدة معلنة، فتم وضعها في الطرقة.</p>
+          <p>كان دولاب الإداريات غير منظّم والدفاتر بتعطّل العمل، فتم تنظيمه وإعادة صرف الدفاتر.</p>
+          <p>لم تكن هناك فايلات، فتم توفيرها.</p>
+          <p>كانت دفاتر الوحدة غير منظّمة، فتم إعادة تنظيم جميع الدفاتر.</p>
+          <p>كانت دواليب الطرقة غير منظّمة وغير معرَّفة، فتم إعادة تنظيمها وعمل label لها بالكامل.</p>
+          <p>لم يكن هناك حامل بيسترلينات على حوض الطرقة، فتم تركيبه.</p>
+        </div>
+        <span class="open">افتح المكان
+          <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+        </span>
+      </a>
+      <a class="card rv" href="#s10" aria-label="غرفة كانت مخزن — مكتب التمريض — التفاصيل">
+        <header class="chead">
+          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg></span>
+          <h2>غرفة كانت مخزن — مكتب التمريض</h2>
+        </header>
+        <div class="preview">
+          <p>كانت الغرفة مخزنًا به أوراق قديمة من 2024، فتم تفريغها بالكامل وإزالة الأوراق.</p>
+          <p>لم يكن هناك مكتب تمريض، فتم تحويل الغرفة إلى مكتب بدولاب ومكتب وكمبيوتر وتكييف.</p>
+        </div>
+        <span class="open">افتح المكان
+          <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+        </span>
+      </a>
+      <a class="card rv" href="#s11" aria-label="غرفة المخلفات — التفاصيل">
+        <header class="chead">
+          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M9.5 7V4.8h5V7"/><path d="M6.5 7l1 13h9l1-13"/><path d="M10 10.5v6M14 10.5v6"/></svg></span>
+          <h2>غرفة المخلفات</h2>
+        </header>
+        <div class="preview">
+          <p>كانت الغرفة غير منظّمة، فتم تنظيمها بالكامل.</p>
+          <p>كانت تحتاج تنظيفًا، فتم إعادة تنظيفها تمامًا.</p>
+        </div>
+        <span class="open">افتح المكان
+          <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+        </span>
+      </a>
+      <a class="card rv" href="#s12" aria-label="السلامة والتوثيق — التفاصيل">
+        <header class="chead">
+          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M9 11.4l2.2 2.2 4.3-4.3"/></svg></span>
+          <h2>السلامة والتوثيق</h2>
+        </header>
+        <div class="preview">
+          <p>كان eye wash بعيدًا عن مخزن الـ chemical، فتم نقله إلى جانبه.</p>
+          <p>كان مكان spill kit غير منظّم وغير معرَّف، فتم إعادة تنظيمه وتعريفه من جديد.</p>
+          <p>كانت هناك دفاتر قديمة، فتم التخلص من جميعها.</p>
+          <p>لم يكن هناك دفتر تسليم معامل ودفتر تسليم إداريات المريض، فتم عملهما.</p>
+          <p>لم تكن check lists الوحدة معدَّلة من سنوات، فتم إعادة كتابتها وتعديلها بالكامل وطباعتها من جديد والبدء بها من 1/2027.</p>
+        </div>
+        <span class="open">افتح المكان
+          <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+        </span>
+      </a>
+      <a class="card wide rv" href="#apps" aria-label="الأنظمة والتطبيقات — التفاصيل">
+        <header class="chead">
+          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7.5 19h9"/><path d="M12 16v3"/><path d="M7.5 8.5h5M7.5 12h9"/></svg></span>
+          <h2>الأنظمة والتطبيقات المستخدمة في الوحدة</h2>
+        </header>
+        <div class="apps">
+        <div class="app"><span class="aic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 10h6M9 13.6h6M9 17.2h3.5"/></svg></span><div><div class="anm">شيت الحجز</div><div class="arl">حجز المناظير، ويضيف عليه الزملاء</div></div></div>
+        <div class="app"><span class="aic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="4.2" rx="1"/><rect x="3" y="9.9" width="18" height="4.2" rx="1"/><rect x="3" y="15.8" width="18" height="4.2" rx="1"/></svg></span><div><div class="anm">مستهلكات ERCP</div><div class="arl">المخزن والصرف وتواريخ الصلاحية</div></div></div>
+        <div class="app"><span class="aic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="8.5" height="5" rx="1"/><path d="M11.5 7h4.5v4.5h-3.5"/><rect x="12.5" y="11.5" width="3.5" height="8" rx="1"/></svg></span><div><div class="anm">رودستر 2027</div><div class="arl">توزيع الورديات والإجازات</div></div></div>
+        <div class="app"><span class="aic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg></span><div><div class="anm">التقرير اليومي</div><div class="arl">تسجيل أعمال اليوم</div></div></div>
+        <div class="app"><span class="aic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7.5 19h9"/><path d="M12 16v3"/><path d="M7.5 8.5h5M7.5 12h9"/></svg></span><div><div class="anm">حصر الأجهزة</div><div class="arl">بيانات أجهزة المناظير ومتابعتها</div></div></div>
+        <div class="app"><span class="aic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M9 11.4l2.2 2.2 4.3-4.3"/></svg></span><div><div class="anm">إدارة الوحدة</div><div class="arl">متابعة أعمال الوحدة</div></div></div>
+        <div class="app"><span class="aic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.6"/><circle cx="15.6" cy="12" r="1"/><path d="M8.5 21v-1.5"/></svg></span><div><div class="anm">حجز غرف العمليات</div><div class="arl">OR Booking</div></div></div>
+        <div class="app"><span class="aic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5V10"/><path d="M3 10.5h18v6H3z"/><path d="M6 16.5v3M18 16.5v3"/></svg></span><div><div class="anm">ملف تعريف الفريق</div><div class="arl">Staff Profile</div></div></div>
+        </div>
+        <span class="open">افتح الأنظمة
+          <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+        </span>
+      </a>
   </main>
 
-  <section class="card wide rv" id="apps">
-    <header class="chead">
-      <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7.5 19h9"/><path d="M12 16v3"/><path d="M7.5 8.5h5M7.5 12h9"/></svg></span>
-      <h2>الأنظمة والتطبيقات المستخدمة في الوحدة</h2>
-      <span class="num">13</span>
-    </header>
-    <div class="apps">
-        <div class="app rv"><span class="aic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 10h6M9 13.6h6M9 17.2h3.5"/></svg></span><div><div class="anm">شيت الحجز</div><div class="arl">حجز المناظير، ويضيف عليه الزملاء</div></div></div>
-        <div class="app rv"><span class="aic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="4.2" rx="1"/><rect x="3" y="9.9" width="18" height="4.2" rx="1"/><rect x="3" y="15.8" width="18" height="4.2" rx="1"/></svg></span><div><div class="anm">مستهلكات ERCP</div><div class="arl">المخزن والصرف وتواريخ الصلاحية</div></div></div>
-        <div class="app rv"><span class="aic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="8.5" height="5" rx="1"/><path d="M11.5 7h4.5v4.5h-3.5"/><rect x="12.5" y="11.5" width="3.5" height="8" rx="1"/></svg></span><div><div class="anm">رودستر 2027</div><div class="arl">توزيع الورديات والإجازات</div></div></div>
-        <div class="app rv"><span class="aic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg></span><div><div class="anm">التقرير اليومي</div><div class="arl">تسجيل أعمال اليوم</div></div></div>
-        <div class="app rv"><span class="aic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7.5 19h9"/><path d="M12 16v3"/><path d="M7.5 8.5h5M7.5 12h9"/></svg></span><div><div class="anm">حصر الأجهزة</div><div class="arl">بيانات أجهزة المناظير ومتابعتها</div></div></div>
-        <div class="app rv"><span class="aic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M9 11.4l2.2 2.2 4.3-4.3"/></svg></span><div><div class="anm">إدارة الوحدة</div><div class="arl">متابعة أعمال الوحدة</div></div></div>
-        <div class="app rv"><span class="aic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.6"/><circle cx="15.6" cy="12" r="1"/><path d="M8.5 21v-1.5"/></svg></span><div><div class="anm">حجز غرف العمليات</div><div class="arl">OR Booking</div></div></div>
-        <div class="app rv"><span class="aic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5V10"/><path d="M3 10.5h18v6H3z"/><path d="M6 16.5v3M18 16.5v3"/></svg></span><div><div class="anm">ملف تعريف الفريق</div><div class="arl">Staff Profile</div></div></div>
-    </div>
-    <div class="sub">التنظيم الإداري على كمبيوتر الوحدة</div>
-    <div class="items">
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">لم يكن على كمبيوتر الوحدة أي مشاركة للوحدة</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">عمل department share للوحدة</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">كانت الـ check lists موزّعة على أجهزة ورق</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">حفظ كل الـ check lists داخل الـ share</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">كانت الإحصائيات والتقرير اليومي على ورق</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">الإحصائيات الشهرية والتقرير اليومي على إكسل</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">كانت ملفات الوحدة بلا تنظيم</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">فولدرات مستقلة: فايل المريض، الروستر، الـ HR، أعمال الصيانة، التكهين</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">لم يكن لأحد الزملاء حساب بريد عمل</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">إنشاء حساب بريد عمل (Outlook) له</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">كان هناك مشكلة في حساب أحد الزملاء على السيستم بخصوص تحميل الأدوية والمستهلكات</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">حل المشكلة وفتح صلاحيات مخازن الأدوية والمستهلكات</span></div></div>
-<div class="item"><div class="ln"><span class="tag tg-was">قبل</span><span class="t1">كان تحميل المستهلكات على السيستم (وعاء الأدوية) غير سهل</span></div><div class="ln"><span class="tag tg-now">بعد</span><span class="t2">تعديل التحميل وإعادة ضبط السيكل وتنظيم المخزن والوعاء من جديد</span></div></div>
-    </div>
-  </section>
+    <section class="detail" id="d1">
+      <div class="dbar"><a class="back" href="#home"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg> رجوع للرئيسية</a></div>
+      <div class="dcard">
+        <div class="dhead"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="8.5" height="5" rx="1"/><path d="M11.5 7h4.5v4.5h-3.5"/><rect x="12.5" y="11.5" width="3.5" height="8" rx="1"/></svg></span><h2>غرفة التحضير</h2></div>
+        <ul class="ditems">
+          <li>كانت في آثار على حوائط الغرفة، فتم دهانها بالكامل وإزالة الآثار.</li>
+          <li>كان حامل المطهر مركّبًا فوق رأس المريض، فتم رفعه إلى مكان مناسب.</li>
+          <li>كان باب الحمام بلا تعريف، فتم وضع لافتة واضحة عليه.</li>
+          <li>لم تكن دواليب المرضى معرَّفة، فتم تعريفها كلها.</li>
+          <li>كانت الغرفة مزدحمة بالتربيزات، فتم إعادة تنظيمها وإخلاؤها من الزائد.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="detail" id="d2">
+      <div class="dbar"><a class="back" href="#home"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg> رجوع للرئيسية</a></div>
+      <div class="dcard">
+        <div class="dhead"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="4.2" rx="1"/><rect x="3" y="9.9" width="18" height="4.2" rx="1"/><rect x="3" y="15.8" width="18" height="4.2" rx="1"/></svg></span><h2>مخزن المستهلكات</h2></div>
+        <ul class="ditems">
+          <li>كانت هناك دواليب غير مستخدمة داخل المخزن، فتم رفعها من المكان.</li>
+          <li>كان المخزن غير منظّم وأدراجه غير معروفة، فتم إعادة تنظيمه وتعريف كل درج بما يحتويه.</li>
+          <li>لم تكن محتويات الدواليب مكتوبة، فتمت كتابة محتويات كل دولاب على بابه.</li>
+          <li>لم يكن دولاب المواد الكيميائية معروفًا، فتم تعريفه بلافتة (Chemical).</li>
+          <li>كان ترمومتر الحرارة غير مُصلَح وغير معرَّف، فتم إصلاحه وعمل label تعريف له.</li>
+          <li>كانت بعض المستهلكات منتهية الصلاحية، فتم إزالتها من المخزن.</li>
+          <li>كانت أصناف ناقصة في قسم القسطرة والفريق يتحرك لتوفيرها ويتأخر، فتم إعادة توفير الأصناف الناقصة وتنظيم الأصناف التي بها مشاكل.</li>
+          <li>لم تكن هناك تعليمات للمخزن، فتم وضع تعليمات مكتوبة داخل المخزن.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="detail" id="d3">
+      <div class="dbar"><a class="back" href="#home"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg> رجوع للرئيسية</a></div>
+      <div class="dcard">
+        <div class="dhead"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5V10"/><path d="M3 10.5h18v6H3z"/><path d="M6 16.5v3M18 16.5v3"/></svg></span><h2>مخزن المفروشات</h2></div>
+        <ul class="ditems">
+          <li>كان به دولاب ستاند حديد لا داعي له، فتم إزالته من المكان.</li>
+          <li>كانت الدواليب غير منظّمة وغير معرَّفة، فتم إعادة تنظيمها بالكامل وعمل تعريف على كل دولاب من الخارج.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="detail" id="d4">
+      <div class="dbar"><a class="back" href="#home"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg> رجوع للرئيسية</a></div>
+      <div class="dcard">
+        <div class="dhead"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.6"/><circle cx="15.6" cy="12" r="1"/><path d="M8.5 21v-1.5"/></svg></span><h2>غرفة Intervention</h2></div>
+        <ul class="ditems">
+          <li>لم يكن على باب الغرفة تعريف، فتم عمل label على الباب.</li>
+          <li>كان بها دولاب مستهلكات لا داعي له، فتم إلغاؤه.</li>
+          <li>لم تكن أدراج الدواليب وأدراج دولاب ERCP معرَّفة، فتم تعريف جميع الأدراج.</li>
+          <li>كانت الغرفة غير منظّمة، فتم إعادة تنظيمها بالكامل.</li>
+          <li>لم تكن هناك آلية لمراجعة استلام بوكس الأدوية وتعويض المستهلكات، فتم عمل سيكل جديدة للمراجعة والتعويض.</li>
+          <li>كان جهاز المناظير الخاص بوحدة التصوير يحتاج كابل، فتم صرف الكابل للجهاز.</li>
+          <li>كانت هناك مستهلكات منتهية الصلاحية في الكراش كار، فتم إزالة المنتهي وإعادة تعقيم ما كان يحتاج تعقيمًا.</li>
+          <li>كان الكراش كار غير منظّم، فتم إعادة تنظيمه.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="detail" id="d5">
+      <div class="dbar"><a class="back" href="#home"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg> رجوع للرئيسية</a></div>
+      <div class="dcard">
+        <div class="dhead"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h2.2l2.4 9.6h9.1L19 7.8H6"/><circle cx="9.2" cy="18.6" r="1.5"/><circle cx="16.4" cy="18.6" r="1.5"/></svg></span><h2>غرفة مناظير 1</h2></div>
+        <ul class="ditems">
+          <li>كانت العربات بها مستهلكات منتهية الصلاحية، فتم إزالة المنتهي وتنظيم جميع عربات المستهلكات.</li>
+          <li>كانت كارورة المياه داخل الغرفة، فتم نقلها إلى غرفة أخرى.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="detail" id="d6">
+      <div class="dbar"><a class="back" href="#home"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg> رجوع للرئيسية</a></div>
+      <div class="dcard">
+        <div class="dhead"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3 3.6 5.4 6.6 5.4 9.4a5.4 5.4 0 0 1-10.8 0c0-2.8 2.4-5.8 5.4-9.4z"/></svg></span><h2>غرفة مناظير 2</h2></div>
+        <ul class="ditems">
+          <li>لم تكن هناك كارورة مياه، فتم توفير كارورة وعمل قاعدة حديد لها.</li>
+          <li>كانت دواليب نقل المناظير غير منظّمة وغير معرَّفة، فتم تنظيمها وعمل بوسترات تعريف عليها.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="detail" id="d7">
+      <div class="dbar"><a class="back" href="#home"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg> رجوع للرئيسية</a></div>
+      <div class="dcard">
+        <div class="dhead"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M12 8.6c1.5 1.8 2.7 3.3 2.7 4.7a2.7 2.7 0 0 1-5.4 0c0-1.4 1.2-2.9 2.7-4.7z"/></svg></span><h2>غرفة التطهير</h2></div>
+        <ul class="ditems">
+          <li>كانت الغرفة غير منظّمة، فتم إعادة تنظيمها بالكامل.</li>
+          <li>لم تكن الغسالات ودولاب حفظ المناظير عليها بوسترات، فتم عمل البوسترات عليها.</li>
+          <li>كانت عربات المستهلكات غير منظّمة، فتم إعادة تنظيمها.</li>
+          <li>كانت البوسترات غير منظّمة وغير مطبوعة، فتم تنظيمها وطباعتها بالكامل: فوق الخوص وطريقة تطهير المنظار.</li>
+          <li>لم تكن بوسترات البساكت موجودة، فتم عملها.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="detail" id="d8">
+      <div class="dbar"><a class="back" href="#home"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg> رجوع للرئيسية</a></div>
+      <div class="dcard">
+        <div class="dhead"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18.5v-9"/><path d="M3 12.4h13a4 4 0 0 1 4 4v2.1"/><path d="M3 18.5h18"/><circle cx="7.6" cy="9.6" r="1.5"/></svg></span><h2>غرفة الإفاقة</h2></div>
+        <ul class="ditems">
+          <li>كانت الغرفة غير منظّمة والستائر بدون بوسترات، فتم تنظيم الغرفة بالكامل وعمل بوسترات الستائر.</li>
+          <li>كانت أدراج المستهلكات والإداريات مختلطة، فتم فصلها وتنظيمها، كل قسم لوحده.</li>
+          <li>لم تكن هناك أرقام تعريف على الأسرّة، فتم وضع رقم تعريف فوق كل سرير.</li>
+          <li>كان حامل المطهر وحنفية الحوض وريموت التكييف بحاجة لإصلاح، فتم إصلاحها.</li>
+          <li>كان هناك دولاب محتوياته غير منظّمة من سنوات، فتم تنظيمه وعمل label له.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="detail" id="d9">
+      <div class="dbar"><a class="back" href="#home"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg> رجوع للرئيسية</a></div>
+      <div class="dcard">
+        <div class="dhead"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 10h6M9 13.6h6M9 17.2h3.5"/></svg></span><h2>طرقة المناظير</h2></div>
+        <ul class="ditems">
+          <li>لم تكن هناك عربة لمستهلكات PPF، فتم توفيرها وعمل بوسترات لها.</li>
+          <li>كان الـ education board قديمًا، فتم عمل education board جديد.</li>
+          <li>كانت بوردة التوزيع وأسماء الأطباء قديمة، فتم عمل بوردة جديدة.</li>
+          <li>لم تكن أرقام التليفون الداخلي وتعليمات الوحدة معلنة، فتم وضعها في الطرقة.</li>
+          <li>كان دولاب الإداريات غير منظّم والدفاتر بتعطّل العمل، فتم تنظيمه وإعادة صرف الدفاتر.</li>
+          <li>لم تكن هناك فايلات، فتم توفيرها.</li>
+          <li>كانت دفاتر الوحدة غير منظّمة، فتم إعادة تنظيم جميع الدفاتر.</li>
+          <li>كانت دواليب الطرقة غير منظّمة وغير معرَّفة، فتم إعادة تنظيمها وعمل label لها بالكامل.</li>
+          <li>لم يكن هناك حامل بيسترلينات على حوض الطرقة، فتم تركيبه.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="detail" id="d10">
+      <div class="dbar"><a class="back" href="#home"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg> رجوع للرئيسية</a></div>
+      <div class="dcard">
+        <div class="dhead"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg></span><h2>غرفة كانت مخزن — مكتب التمريض</h2></div>
+        <ul class="ditems">
+          <li>كانت الغرفة مخزنًا به أوراق قديمة من 2024، فتم تفريغها بالكامل وإزالة الأوراق.</li>
+          <li>لم يكن هناك مكتب تمريض، فتم تحويل الغرفة إلى مكتب بدولاب ومكتب وكمبيوتر وتكييف.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="detail" id="d11">
+      <div class="dbar"><a class="back" href="#home"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg> رجوع للرئيسية</a></div>
+      <div class="dcard">
+        <div class="dhead"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M9.5 7V4.8h5V7"/><path d="M6.5 7l1 13h9l1-13"/><path d="M10 10.5v6M14 10.5v6"/></svg></span><h2>غرفة المخلفات</h2></div>
+        <ul class="ditems">
+          <li>كانت الغرفة غير منظّمة، فتم تنظيمها بالكامل.</li>
+          <li>كانت تحتاج تنظيفًا، فتم إعادة تنظيفها تمامًا.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="detail" id="d12">
+      <div class="dbar"><a class="back" href="#home"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg> رجوع للرئيسية</a></div>
+      <div class="dcard">
+        <div class="dhead"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M9 11.4l2.2 2.2 4.3-4.3"/></svg></span><h2>السلامة والتوثيق</h2></div>
+        <ul class="ditems">
+          <li>كان eye wash بعيدًا عن مخزن الـ chemical، فتم نقله إلى جانبه.</li>
+          <li>كان مكان spill kit غير منظّم وغير معرَّف، فتم إعادة تنظيمه وتعريفه من جديد.</li>
+          <li>كانت هناك دفاتر قديمة، فتم التخلص من جميعها.</li>
+          <li>لم يكن هناك دفتر تسليم معامل ودفتر تسليم إداريات المريض، فتم عملهما.</li>
+          <li>لم تكن check lists الوحدة معدَّلة من سنوات، فتم إعادة كتابتها وتعديلها بالكامل وطباعتها من جديد والبدء بها من 1/2027.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="detail" id="dapps">
+      <div class="dbar"><a class="back" href="#home"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg> رجوع للرئيسية</a></div>
+      <div class="dcard">
+        <div class="dhead"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7.5 19h9"/><path d="M12 16v3"/><path d="M7.5 8.5h5M7.5 12h9"/></svg></span><h2>الأنظمة والتطبيقات المستخدمة في الوحدة</h2></div>
+        <div class="apps">
+        <div class="app"><span class="aic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 10h6M9 13.6h6M9 17.2h3.5"/></svg></span><div><div class="anm">شيت الحجز</div><div class="arl">حجز المناظير، ويضيف عليه الزملاء</div></div></div>
+        <div class="app"><span class="aic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="4.2" rx="1"/><rect x="3" y="9.9" width="18" height="4.2" rx="1"/><rect x="3" y="15.8" width="18" height="4.2" rx="1"/></svg></span><div><div class="anm">مستهلكات ERCP</div><div class="arl">المخزن والصرف وتواريخ الصلاحية</div></div></div>
+        <div class="app"><span class="aic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="8.5" height="5" rx="1"/><path d="M11.5 7h4.5v4.5h-3.5"/><rect x="12.5" y="11.5" width="3.5" height="8" rx="1"/></svg></span><div><div class="anm">رودستر 2027</div><div class="arl">توزيع الورديات والإجازات</div></div></div>
+        <div class="app"><span class="aic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg></span><div><div class="anm">التقرير اليومي</div><div class="arl">تسجيل أعمال اليوم</div></div></div>
+        <div class="app"><span class="aic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7.5 19h9"/><path d="M12 16v3"/><path d="M7.5 8.5h5M7.5 12h9"/></svg></span><div><div class="anm">حصر الأجهزة</div><div class="arl">بيانات أجهزة المناظير ومتابعتها</div></div></div>
+        <div class="app"><span class="aic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M9 11.4l2.2 2.2 4.3-4.3"/></svg></span><div><div class="anm">إدارة الوحدة</div><div class="arl">متابعة أعمال الوحدة</div></div></div>
+        <div class="app"><span class="aic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.6"/><circle cx="15.6" cy="12" r="1"/><path d="M8.5 21v-1.5"/></svg></span><div><div class="anm">حجز غرف العمليات</div><div class="arl">OR Booking</div></div></div>
+        <div class="app"><span class="aic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5V10"/><path d="M3 10.5h18v6H3z"/><path d="M6 16.5v3M18 16.5v3"/></svg></span><div><div class="anm">ملف تعريف الفريق</div><div class="arl">Staff Profile</div></div></div>
+        </div>
+        <div class="sub">التنظيم الإداري على كمبيوتر الوحدة</div>
+        <ul class="admin-list">
+          <li>لم يكن على كمبيوتر الوحدة أي مشاركة للوحدة، فتم عمل department share للوحدة.</li>
+          <li>كانت الـ check lists موزّعة على أجهزة ورق، فتم حفظ كل الـ check lists داخل الـ share.</li>
+          <li>كانت الإحصائيات والتقرير اليومي على ورق، فبقت الإحصائيات الشهرية والتقرير اليومي على إكسل.</li>
+          <li>كانت ملفات الوحدة بلا تنظيم، فتم عمل فولدرات مستقلة: فايل المريض، الروستر، الـ HR، أعمال الصيانة، التكهين.</li>
+          <li>لم يكن لأحد الزملاء حساب بريد عمل، فتم إنشاء حساب بريد عمل (Outlook) له.</li>
+          <li>كان هناك مشكلة في حساب أحد الزملاء على السيستم بخصوص تحميل الأدوية والمستهلكات، فتم حل المشكلة وفتح صلاحيات مخازن الأدوية والمستهلكات.</li>
+          <li>كان تحميل المستهلكات على السيستم (وعاء الأدوية) غير سهل، فتم تعديل التحميل وإعادة ضبط السيكل وتنظيم المخزن والوعاء من جديد.</li>
+        </ul>
+      </div>
+    </section>
 
   <footer class="foot">
     <div>
@@ -435,38 +661,39 @@ body {
 
 <script>
 (function(){
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function count(el){
-    var target = parseInt(el.getAttribute('data-count'),10) || 0;
-    if(reduce){ el.textContent = target; return; }
-    var start=null, dur=850;
-    function step(ts){
-      if(!start) start=ts;
-      var p=Math.min(1,(ts-start)/dur), e=1-Math.pow(1-p,3);
-      el.textContent = Math.round(target*e); el.dataset.done='1';
-      if(p<1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
+  var body = document.body;
+
+  function route(){
+    var h = (location.hash || '').replace('#','');
+    if(h === 'apps'){ show('dapps'); return; }
+    var m = h.match(/^s(\d+)$/);
+    if(m && document.getElementById('d'+m[1])){ show('d'+m[1]); return; }
+    body.classList.remove('view-detail');
+    body.classList.add('view-home');
+    [].forEach.call(document.querySelectorAll('.detail'), function(d){ d.classList.remove('active'); });
+    window.scrollTo(0,0);
   }
-  var counters = [].slice.call(document.querySelectorAll('[data-count]'));
+  function show(id){
+    body.classList.add('view-detail');
+    body.classList.remove('view-home');
+    [].forEach.call(document.querySelectorAll('.detail'), function(d){ d.classList.remove('active'); });
+    var el = document.getElementById(id);
+    if(el) el.classList.add('active');
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange', route);
+  route();
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var reveals = [].slice.call(document.querySelectorAll('.rv'));
-  if('IntersectionObserver' in window){
+  function revealAll(){ reveals.forEach(function(e){ e.classList.add('in'); }); }
+  if(!reduce && 'IntersectionObserver' in window){
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
     }, {threshold:0.06, rootMargin:'0px 0px -40px 0px'});
     reveals.forEach(function(e){ io.observe(e); });
-    var co = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){ if(en.isIntersecting){ count(en.target); co.unobserve(en.target); } });
-    }, {threshold:0.5});
-    counters.forEach(function(e){ co.observe(e); });
-  } else {
-    reveals.forEach(function(e){ e.classList.add('in'); });
-    counters.forEach(function(e){ e.textContent = e.getAttribute('data-count'); });
-  }
-  setTimeout(function(){
-    reveals.forEach(function(e){ e.classList.add('in'); });
-    counters.forEach(function(e){ if(!e.dataset.done) e.textContent = e.getAttribute('data-count'); });
-  }, 2500);
+    setTimeout(revealAll, 2500);
+  } else { revealAll(); }
 })();
 </script>
 
