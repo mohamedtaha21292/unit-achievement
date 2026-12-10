@@ -158,6 +158,21 @@ body.view-detail .app-ui, body.view-detail .thinbar { display:none; }
 .thinbar .t1 { font-size:17px; font-weight:700; color:#004E59; line-height:1.15; }
 .thinbar .t2 { text-align:start; font-size:11.5px; font-weight:700; color:#6C8488; margin-top:3px; letter-spacing:.1px; }
 
+
+/* ---------- A4 sheet button ---------- */
+.a4btn { display:flex; align-items:center; gap:11px; text-decoration:none; margin:2px 0 14px;
+  background:#004E59; color:#fff; border-radius:14px; padding:11px 14px;
+  box-shadow:0 8px 20px rgba(0,78,89,.18); transition:background .16s ease, transform .16s ease, box-shadow .16s ease; }
+.a4btn:hover, .a4btn:focus-visible { background:#0A6570; transform:translateY(-1px); box-shadow:0 12px 26px rgba(0,78,89,.24); }
+.a4btn .a4ic { flex:0 0 34px; width:34px; height:34px; border-radius:10px; background:rgba(255,255,255,.14); display:grid; place-items:center; }
+.a4btn .a4ic svg { width:19px; height:19px; stroke:#fff; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.a4btn .a4tx { flex:1 1 auto; min-width:0; display:flex; flex-direction:column; }
+.a4btn .a4t { font-size:14.5px; font-weight:700; line-height:1.35; }
+.a4btn .a4s { font-size:11px; font-weight:700; color:rgba(255,255,255,.72); margin-top:1px; }
+.a4btn .a4go { flex:0 0 auto; display:grid; place-items:center; }
+.a4btn .a4go svg { width:17px; height:17px; stroke:rgba(255,255,255,.85); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+@media (min-width:900px) { .a4btn { max-width:520px; margin:0 0 16px; } }
+
 /* ---------- icon grid ---------- */
 .app-ui { max-width:1120px; margin:0 auto; padding:14px 12px 78px; }
 .tiles { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; }
@@ -300,6 +315,11 @@ body.view-detail .app-ui, body.view-detail .thinbar { display:none; }
 </header>
 
 <main class="app-ui">
+  <a class="a4btn" href="achievement-a4.pdf" target="_blank" rel="noopener">
+    <span class="a4ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 3.4h7.4L19 8.4v12.2H6.4z"/><path d="M13.6 3.6V8.6h4.8"/><path d="M9.4 13.2h5.6M9.4 16.6h4"/></svg></span>
+    <span class="a4tx"><span class="a4t">ورقة العرض على الإدارة</span><span class="a4s">ملف PDF — صفحة واحدة A4</span></span>
+    <span class="a4go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5l-7.5 7.5"/><path d="M18 14v4.4a1.6 1.6 0 0 1-1.6 1.6H5.6A1.6 1.6 0 0 1 4 18.4V7.6A1.6 1.6 0 0 1 5.6 6H10"/></svg></span>
+  </a>
   <div class="tiles">
       <a class="tile rv" href="#s1">
         <span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 9.6h5.4v10.2a1.8 1.8 0 0 1-1.8 1.8h-1.8a1.8 1.8 0 0 1-1.8-1.8z"/><path d="M10.8 9.6V7h2.6v2.6"/><path d="M13.4 7h3.2"/><path d="M18.4 4.4l1.3.7M18.4 9.6l1.3-.7"/></svg></span>
