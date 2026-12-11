@@ -226,6 +226,45 @@ body.view-detail .app-ui, body.view-detail .thinbar { display:none; }
 .diglist .dn { display:block; font-size:14px; font-weight:700; color:#004E59; line-height:1.5; }
 .diglist .dd { display:block; font-size:13px; line-height:1.75; color:#41626A; margin-top:2px; }
 
+/* ---------- home: 4 big cards ---------- */
+.hcards { display:grid; grid-template-columns:1fr; gap:11px; }
+@media (min-width:780px) { .hcards { grid-template-columns:1fr 1fr; gap:14px; } }
+.hcard { display:flex; align-items:center; gap:13px; background:#fff; border:1px solid #DCE8E9; border-radius:16px;
+  padding:15px 14px; text-decoration:none; color:#004E59; box-shadow:0 4px 14px rgba(0,78,89,.06);
+  transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease, background .16s ease; }
+.hcard:hover, .hcard:focus-visible { transform:translateY(-2px); box-shadow:0 12px 26px rgba(0,78,89,.14);
+  border-color:#9FC6C9; background:#FBFEFE; }
+.hcard .hic { flex:0 0 52px; width:52px; height:52px; border-radius:14px; background:#004E59; display:grid; place-items:center; }
+.hcard .hic svg { width:26px; height:26px; stroke:#fff; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.hcard .htx { flex:1 1 auto; min-width:0; display:flex; flex-direction:column; }
+.hcard .hn { font-size:17px; font-weight:700; line-height:1.35; color:#004E59; }
+.hcard .hd { font-size:12.5px; font-weight:700; color:#6C8488; margin-top:3px; line-height:1.5; }
+.hcard .hgo { flex:0 0 auto; display:grid; place-items:center; }
+.hcard .hgo svg { width:18px; height:18px; stroke:#A9C6C8; fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+@media (min-width:780px) {
+  .hcard { padding:19px 18px; gap:15px; }
+  .hcard .hic { flex:0 0 60px; width:60px; height:60px; border-radius:16px; }
+  .hcard .hic svg { width:30px; height:30px; }
+  .hcard .hn { font-size:19px; }
+  .hcard .hd { font-size:13px; }
+}
+
+/* ---------- group pages ---------- */
+.grows { display:grid; grid-template-columns:1fr; gap:8px; margin:4px 0 2px; }
+@media (min-width:700px) { .grows { grid-template-columns:1fr 1fr; gap:10px; } }
+.grow { display:flex; align-items:center; gap:11px; background:#FBFDFD; border:1px solid #D6E4E6; border-radius:13px;
+  padding:11px 13px; text-decoration:none; color:#004E59;
+  transition:background .15s ease, border-color .15s ease, transform .15s ease; }
+.grow:hover, .grow:focus-visible { background:#F2F9F9; border-color:#9FC6C9; transform:translateY(-1px); }
+.grow .gic { flex:0 0 32px; width:32px; height:32px; border-radius:9px; background:#EAF4F4; display:grid; place-items:center; }
+.grow .gic svg { width:18px; height:18px; stroke:#0B6B74; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.grow .gn { flex:1 1 auto; font-size:14.5px; font-weight:700; line-height:1.45; }
+.grow .garrow { flex:0 0 auto; display:grid; place-items:center; }
+.grow .garrow svg { width:15px; height:15px; stroke:#B7CDCE; fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+.gnote { font-size:12.5px; color:#7B8F92; line-height:1.7; margin:12px 0 2px; }
+.gnote a { color:#0B6B74; font-weight:700; text-decoration:none; border-bottom:1px solid #CFE2E4; }
+.gnote a:hover { border-bottom-color:#8FBFC4; }
+
 /* ---------- print document ---------- */
 .print-doc { display:none; }
 
@@ -320,63 +359,27 @@ body.view-detail .app-ui, body.view-detail .thinbar { display:none; }
     <span class="a4tx"><span class="a4t">ورقة العرض على الإدارة</span><span class="a4s">ملف PDF — صفحة واحدة A4</span></span>
     <span class="a4go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5l-7.5 7.5"/><path d="M18 14v4.4a1.6 1.6 0 0 1-1.6 1.6H5.6A1.6 1.6 0 0 1 4 18.4V7.6A1.6 1.6 0 0 1 5.6 6H10"/></svg></span>
   </a>
-  <div class="tiles">
-      <a class="tile rv" href="#s1">
-        <span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 9.6h5.4v10.2a1.8 1.8 0 0 1-1.8 1.8h-1.8a1.8 1.8 0 0 1-1.8-1.8z"/><path d="M10.8 9.6V7h2.6v2.6"/><path d="M13.4 7h3.2"/><path d="M18.4 4.4l1.3.7M18.4 9.6l1.3-.7"/></svg></span>
-        <span class="tname">غرفة التحضير</span>
-      </a>
-      <a class="tile rv" href="#s2">
-        <span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.6" y="3.6" width="14.8" height="16.8" rx="2"/><path d="M4.6 9.2h14.8M4.6 14.8h14.8"/><path d="M10.4 6.4h3.2M10.4 12h3.2M10.4 17.6h3.2"/></svg></span>
-        <span class="tname">مخزن المستهلكات</span>
-      </a>
-      <a class="tile rv" href="#s3">
-        <span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 6.6c2.9-1.6 5.8-1.6 8.6 0s5.7 1.6 8.6 0"/><path d="M3.4 11.5c2.9-1.6 5.8-1.6 8.6 0s5.7 1.6 8.6 0"/><path d="M3.4 16.4c2.9-1.6 5.8-1.6 8.6 0s5.7 1.6 8.6 0"/></svg></span>
-        <span class="tname">مخزن المفروشات</span>
-      </a>
-      <a class="tile rv" href="#s4">
-        <span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.4" width="18" height="12" rx="2"/><path d="M6.4 10.6h2.7l1.4-2.5 2 5 1.4-2.5h3.3"/><path d="M9 20h6M12 16.4V20"/></svg></span>
-        <span class="tname">غرفة Intervention</span>
-      </a>
-      <a class="tile rv" href="#s5">
-        <span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.8" y="3.6" width="18.4" height="12" rx="2"/><circle cx="12" cy="9.6" r="2.9"/><path d="M9 20h6M12 15.6V20"/></svg></span>
-        <span class="tname">غرفة مناظير 1</span>
-      </a>
-      <a class="tile rv" href="#s6">
-        <span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.8" y="3.6" width="18.4" height="12" rx="2"/><circle cx="12" cy="9.6" r="2.9"/><path d="M9 20h6M12 15.6V20"/></svg></span>
-        <span class="tname">غرفة مناظير 2</span>
-      </a>
-      <a class="tile rv" href="#s7">
-        <span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.2" y="3.4" width="15.6" height="17.2" rx="2.4"/><circle cx="12" cy="13.2" r="4.1"/><path d="M7.5 7.2h.02M10.8 7.2h.02"/></svg></span>
-        <span class="tname">غرفة التطهير</span>
-      </a>
-      <a class="tile rv" href="#s8">
-        <span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18.5v-9"/><path d="M3 12.4h13a4 4 0 0 1 4 4v2.1"/><path d="M3 18.5h18"/><circle cx="7.6" cy="9.6" r="1.5"/></svg></span>
-        <span class="tname">غرفة الإفاقة</span>
-      </a>
-      <a class="tile rv" href="#s9">
-        <span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.4" y="2.8" width="13.2" height="18.4" rx="1.8"/><path d="M8.4 6.6h4.4v3.4H8.4z"/><circle cx="15.4" cy="12.4" r="1"/><path d="M8.6 21.2v-1.2"/></svg></span>
-        <span class="tname">طرقة المناظير</span>
-      </a>
-      <a class="tile rv" href="#s10">
-        <span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.4" width="18" height="10.2" rx="1.8"/><path d="M3 17.6h18"/><path d="M6.4 20.6h11.2"/></svg></span>
-        <span class="tname">مكتب التمريض</span>
-      </a>
-      <a class="tile rv" href="#s11">
-        <span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M9.5 7V4.8h5V7"/><path d="M6.5 7l1 13h9l1-13"/><path d="M10 10.5v6M14 10.5v6"/></svg></span>
-        <span class="tname">غرفة المخلفات</span>
-      </a>
-      <a class="tile rv" href="#s12">
-        <span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M9 11.4l2.2 2.2 4.3-4.3"/></svg></span>
-        <span class="tname">السلامة والتوثيق</span>
-      </a>
-      <a class="tile rv" href="#sys">
-        <span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.6" y="4" width="14.8" height="16.9" rx="2"/><path d="M9 4V2.6h6V4"/><path d="M8.6 10.6l1.9 1.9 3.5-3.5"/><path d="M8.6 16.6h6.8"/></svg></span>
-        <span class="tname">نظام العمل في الوحدة</span>
-      </a>
-      <a class="tile rv" href="#apps">
-        <span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="3.6" width="7" height="7" rx="1.6"/><rect x="13.4" y="3.6" width="7" height="7" rx="1.6"/><rect x="3.6" y="13.4" width="7" height="7" rx="1.6"/><rect x="13.4" y="13.4" width="7" height="7" rx="1.6"/></svg></span>
-        <span class="tname">الأنظمة والتطبيقات</span>
-      </a>
+  <div class="hcards">
+    <a class="hcard rv" href="#g1">
+      <span class="hic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.6"/><circle cx="15.6" cy="12" r="1"/><path d="M8.5 21v-1.5"/></svg></span>
+      <span class="htx"><span class="hn">الغرف والتجهيز</span><span class="hd">كل غرف الوحدة وتجهيزاتها</span></span>
+      <span class="hgo"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+    </a>
+    <a class="hcard rv" href="#g2">
+      <span class="hic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.6" y="3.6" width="14.8" height="16.8" rx="2"/><path d="M4.6 9.2h14.8M4.6 14.8h14.8"/><path d="M10.4 6.4h3.2M10.4 12h3.2M10.4 17.6h3.2"/></svg></span>
+      <span class="htx"><span class="hn">المخازن والمستهلكات</span><span class="hd">المخزن والمفروشات</span></span>
+      <span class="hgo"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+    </a>
+    <a class="hcard rv" href="#g3">
+      <span class="hic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M9 11.4l2.2 2.2 4.3-4.3"/></svg></span>
+      <span class="htx"><span class="hn">نظام العمل والسلامة</span><span class="hd">النظام المكتوب والسلامة والتوثيق</span></span>
+      <span class="hgo"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+    </a>
+    <a class="hcard rv" href="#apps">
+      <span class="hic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="3.6" width="7" height="7" rx="1.6"/><rect x="13.4" y="3.6" width="7" height="7" rx="1.6"/><rect x="3.6" y="13.4" width="7" height="7" rx="1.6"/><rect x="13.4" y="13.4" width="7" height="7" rx="1.6"/></svg></span>
+      <span class="htx"><span class="hn">الأجهزة والتطبيقات</span><span class="hd">حصر الأجهزة والأنظمة المستخدمة</span></span>
+      <span class="hgo"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+    </a>
   </div>
 </main>
 
@@ -601,6 +604,96 @@ body.view-detail .app-ui, body.view-detail .thinbar { display:none; }
         </div>
         <div class="dnote">الإضافة والتعديل بيتحفظوا على الجهاز ده بس (المتصفح)، والبنود الأصلية بتفضل زي ما هي.</div>
         <div class="saved" data-saved="12">تم الحفظ على هذا الجهاز</div>
+      </div>
+    </section>
+    <section class="detail" id="dg1">
+      <div class="dbar"><a class="back" href="#home"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg> رجوع للرئيسية</a></div>
+      <div class="dcard">
+        <div class="dhead"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.6"/><circle cx="15.6" cy="12" r="1"/><path d="M8.5 21v-1.5"/></svg></span><h2>الغرف والتجهيز</h2></div>
+        <div class="grows">
+        <a class="grow" href="#s1">
+          <span class="gic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 9.6h5.4v10.2a1.8 1.8 0 0 1-1.8 1.8h-1.8a1.8 1.8 0 0 1-1.8-1.8z"/><path d="M10.8 9.6V7h2.6v2.6"/><path d="M13.4 7h3.2"/><path d="M18.4 4.4l1.3.7M18.4 9.6l1.3-.7"/></svg></span>
+          <span class="gn">غرفة التحضير</span>
+          <span class="garrow"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+        </a>
+        <a class="grow" href="#s7">
+          <span class="gic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.2" y="3.4" width="15.6" height="17.2" rx="2.4"/><circle cx="12" cy="13.2" r="4.1"/><path d="M7.5 7.2h.02M10.8 7.2h.02"/></svg></span>
+          <span class="gn">غرفة التطهير</span>
+          <span class="garrow"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+        </a>
+        <a class="grow" href="#s5">
+          <span class="gic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.8" y="3.6" width="18.4" height="12" rx="2"/><circle cx="12" cy="9.6" r="2.9"/><path d="M9 20h6M12 15.6V20"/></svg></span>
+          <span class="gn">غرفة مناظير 1</span>
+          <span class="garrow"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+        </a>
+        <a class="grow" href="#s6">
+          <span class="gic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.8" y="3.6" width="18.4" height="12" rx="2"/><circle cx="12" cy="9.6" r="2.9"/><path d="M9 20h6M12 15.6V20"/></svg></span>
+          <span class="gn">غرفة مناظير 2</span>
+          <span class="garrow"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+        </a>
+        <a class="grow" href="#s4">
+          <span class="gic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.4" width="18" height="12" rx="2"/><path d="M6.4 10.6h2.7l1.4-2.5 2 5 1.4-2.5h3.3"/><path d="M9 20h6M12 16.4V20"/></svg></span>
+          <span class="gn">غرفة Intervention</span>
+          <span class="garrow"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+        </a>
+        <a class="grow" href="#s8">
+          <span class="gic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18.5v-9"/><path d="M3 12.4h13a4 4 0 0 1 4 4v2.1"/><path d="M3 18.5h18"/><circle cx="7.6" cy="9.6" r="1.5"/></svg></span>
+          <span class="gn">غرفة الإفاقة</span>
+          <span class="garrow"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+        </a>
+        <a class="grow" href="#s9">
+          <span class="gic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.4" y="2.8" width="13.2" height="18.4" rx="1.8"/><path d="M8.4 6.6h4.4v3.4H8.4z"/><circle cx="15.4" cy="12.4" r="1"/><path d="M8.6 21.2v-1.2"/></svg></span>
+          <span class="gn">طرقة المناظير</span>
+          <span class="garrow"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+        </a>
+        <a class="grow" href="#s10">
+          <span class="gic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.4" width="18" height="10.2" rx="1.8"/><path d="M3 17.6h18"/><path d="M6.4 20.6h11.2"/></svg></span>
+          <span class="gn">مكتب التمريض</span>
+          <span class="garrow"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+        </a>
+        <a class="grow" href="#s11">
+          <span class="gic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M9.5 7V4.8h5V7"/><path d="M6.5 7l1 13h9l1-13"/><path d="M10 10.5v6M14 10.5v6"/></svg></span>
+          <span class="gn">غرفة المخلفات</span>
+          <span class="garrow"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+        </a>
+        </div>
+      </div>
+    </section>
+    <section class="detail" id="dg2">
+      <div class="dbar"><a class="back" href="#home"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg> رجوع للرئيسية</a></div>
+      <div class="dcard">
+        <div class="dhead"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.6" y="3.6" width="14.8" height="16.8" rx="2"/><path d="M4.6 9.2h14.8M4.6 14.8h14.8"/><path d="M10.4 6.4h3.2M10.4 12h3.2M10.4 17.6h3.2"/></svg></span><h2>المخازن والمستهلكات</h2></div>
+        <div class="grows">
+        <a class="grow" href="#s2">
+          <span class="gic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.6" y="3.6" width="14.8" height="16.8" rx="2"/><path d="M4.6 9.2h14.8M4.6 14.8h14.8"/><path d="M10.4 6.4h3.2M10.4 12h3.2M10.4 17.6h3.2"/></svg></span>
+          <span class="gn">مخزن المستهلكات</span>
+          <span class="garrow"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+        </a>
+        <a class="grow" href="#s3">
+          <span class="gic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 6.6c2.9-1.6 5.8-1.6 8.6 0s5.7 1.6 8.6 0"/><path d="M3.4 11.5c2.9-1.6 5.8-1.6 8.6 0s5.7 1.6 8.6 0"/><path d="M3.4 16.4c2.9-1.6 5.8-1.6 8.6 0s5.7 1.6 8.6 0"/></svg></span>
+          <span class="gn">مخزن المفروشات</span>
+          <span class="garrow"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+        </a>
+        </div>
+      </div>
+    </section>
+    <section class="detail" id="dg3">
+      <div class="dbar"><a class="back" href="#home"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg> رجوع للرئيسية</a></div>
+      <div class="dcard">
+        <div class="dhead"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M9 11.4l2.2 2.2 4.3-4.3"/></svg></span><h2>نظام العمل والسلامة</h2></div>
+        <div class="grows">
+        <a class="grow" href="#sys">
+          <span class="gic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.6" y="4" width="14.8" height="16.9" rx="2"/><path d="M9 4V2.6h6V4"/><path d="M8.6 10.6l1.9 1.9 3.5-3.5"/><path d="M8.6 16.6h6.8"/></svg></span>
+          <span class="gn">نظام العمل في الوحدة</span>
+          <span class="garrow"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+        </a>
+        <a class="grow" href="#s12">
+          <span class="gic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M9 11.4l2.2 2.2 4.3-4.3"/></svg></span>
+          <span class="gn">السلامة والتوثيق</span>
+          <span class="garrow"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+        </a>
+        </div>
+        <p class="gnote">الأماكن والتجهيز كلها في كارت <a href="#g1">الغرف والتجهيز</a>.</p>
       </div>
     </section>
     <section class="detail" id="dsys">
@@ -883,6 +976,7 @@ body.view-detail .app-ui, body.view-detail .thinbar { display:none; }
   function route(){
     var h = (location.hash || '').replace('#','');
     if(h === 'apps'){ show('dapps'); return; }
+    if(h === 'g1' || h === 'g2' || h === 'g3'){ show('d' + h); return; }
     if(h === 'sys'){ show('dsys'); return; }
     var m = h.match(/^s(\d+)$/);
     if(m && document.getElementById('d'+m[1])){ show('d'+m[1]); return; }
